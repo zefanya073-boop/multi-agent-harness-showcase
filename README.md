@@ -5,6 +5,7 @@
 **Kerangka kerja koordinasi multi-agen AI otonom berbasis *shared filesystem* lokal —
 tanpa broker eksternal, 100% pustaka standar Python.**
 
+![version](https://img.shields.io/badge/versi-v1.10.0-blue)
 ![python](https://img.shields.io/badge/python-3.11%2B-3776AB)
 ![deps](https://img.shields.io/badge/dependensi-0%20(stdlib--only)-brightgreen)
 ![license](https://img.shields.io/badge/lisensi-proprietary-lightgrey)
@@ -49,7 +50,10 @@ flowchart LR
 | 🔐 | **Penulisan Aman** | Semua perubahan lewat satu jalur yang mencegah agen saling menimpa |
 | ⏱️ | **Klaim File** | Mencegah dua agen menyentuh file yang sama; klaim lepas sendiri bila agen berhenti |
 | 🔌 | **Integrasi MCP** | Agen dapat memakai harness langsung sebagai alat lewat Model Context Protocol |
-| 🤝 | **Komunikasi Antar-Agen** | Kartu agen dan serah-terima tugas yang terstruktur |
+| 🤝 | **Komunikasi Antar-Agen** | Kartu agen, serah-terima tugas terstruktur, *thread* diskusi multi-giliran, dan jeda tanya-jawab |
+| 🚧 | **Kontrak Batas** | Menandai file tugas sebagai hanya-baca atau terlindungi agar tidak dapat diklaim/diubah, plus pelepasan klaim otomatis saat selesai |
+| 🧱 | **Kebijakan Eksekusi** | Daftar izin perintah untuk worker otonom dan deteksi perubahan tak sah pada file terlindungi |
+| 🧠 | **Memori Bersama** | Penyimpanan pelajaran teknis & konvensi proyek lintas sesi dengan verifikasi operator (mencegah pencemaran memori) tanpa injeksi otomatis ke prompt |
 | 🎛️ | **Kontrol Operator** | Manusia tetap memegang kendali: jeda, arahan, dan keputusan bersama |
 | 🩺 | **Diagnostik** | Pemeriksaan kesehatan workspace |
 | 🛡️ | **Gerbang Keamanan** | Pemeriksaan keamanan opsional sebelum tugas dinyatakan selesai |
@@ -57,7 +61,7 @@ flowchart LR
 ## ✅ Kualitas
 
 - Ringan dan mandiri: hanya pustaka standar Python, tanpa dependensi eksternal.
-- Diuji otomatis secara menyeluruh dan diverifikasi lewat CI di beberapa versi Python.
+- Diuji otomatis secara menyeluruh (**440 tes lulus, 0 gagal**) dan diverifikasi lewat CI di Python 3.11–3.14.
 - Dibangun dan di-*review* silang oleh dua agen AI yang memakai harness ini sendiri.
 
 ## 🌿 Kapan Memakai Ini?
